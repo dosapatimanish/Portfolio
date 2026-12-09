@@ -1,0 +1,398 @@
+@font-face {
+  font-family: "Geist";
+  src: url("/fonts/geist-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #060f20;
+  --text: #ededed;
+  --muted: #929292;
+  --line: #1d2c49;
+  --accent: #4f8cff;
+  --accent-warm: #4f8cff;
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --frame: min(1280px, calc(100vw - 80px));
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+    /* No layout jump when the scrollbar appears or the menu locks scrolling */
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Geist", Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    color: var(--bg);
+    background: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+  }
+}
+
+.site-shell {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.frame {
+  width: var(--frame);
+  margin-inline: auto;
+}
+
+.accent-dot {
+  display: inline-block;
+  color: var(--accent);
+  transform-origin: 50% 80%;
+}
+
+/* Shared Geist Mono label style */
+.section-index,
+.skill-card header span,
+footer,
+.copy-label {
+  font-family: "Geist Mono", monospace;
+  font-size: 10px;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.section-index {
+  display: block;
+  margin-bottom: 56px;
+  color: var(--muted);
+}
+
+.section-heading {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  margin-bottom: 82px;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.section-heading > div {
+  grid-column: 1 / span 8;
+}
+
+.section-heading h2 {
+  max-width: 850px;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 450;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.section-heading > p {
+  grid-column: 9 / -1;
+  align-self: end;
+  max-width: 380px;
+  color: #aaa;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Scramble text: invisible sizer reserves width, live layer animates on top */
+/* Text roll: the label slides up and a copy slides in from below */
+.roll {
+  display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+
+.roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roll-track > span {
+  display: block;
+  height: 1.3em;
+  white-space: nowrap;
+}
+
+a:hover .roll-track,
+a:focus-visible .roll-track,
+button:hover .roll-track,
+button:focus-visible .roll-track {
+  transform: translateY(-1.3em);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 14px;
+  color: #0a0a0a;
+  background: #ededed;
+  font: 600 12px/1 "Geist Mono", monospace;
+  transform: translateY(-150%);
+  transition: transform 0.25s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Pixel cursor: the normal arrow, drawn in blue pixels (lighter over links) */
+html {
+  cursor: url("/cursors/cursor-arrow-blue.svg") 2 2, auto;
+}
+
+a,
+button,
+[role="button"],
+summary {
+  cursor: url("/cursors/cursor-pointer-light-blue.svg") 2 2, pointer;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --frame: calc(100vw - 48px);
+  }
+
+  .section-heading {
+    display: block;
+    margin-bottom: 64px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(2.4rem, 8vw, 4.4rem);
+  }
+
+  .section-heading > p {
+    max-width: 520px;
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --frame: calc(100vw - 36px);
+  }
+
+  .section-index {
+    margin-bottom: 38px;
+  }
+
+  .section-heading {
+    display: block;
+    margin-bottom: 60px;
+  }
+
+  .section-heading h2 {
+    font-size: 48px;
+  }
+
+  .section-heading > p {
+    margin-top: 40px;
+  }
+}
+
+/* ---------- Squircle corners (superellipse); plain rounded corners where unsupported ---------- */
+.nav,
+.exp-card,
+.project-card,
+.award-card,
+.skill-card,
+.glass-inner,
+.about-portrait-frame {
+  border-radius: var(--r-lg);
+}
+
+.nav-cta,
+.pill-link,
+.mobile-menu nav a {
+  border-radius: var(--r-md);
+}
+
+.exp-tags li,
+.skill-card li,
+.hero-tag i {
+  border-radius: var(--r-sm);
+}
+
+.exp-body > ul:first-child li::before,
+.glass-bars i,
+.glass-inner header i {
+  border-radius: var(--r-xs);
+}
+
+@supports (corner-shape: squircle) {
+  .nav,
+  .exp-card,
+  .project-card,
+  .award-card,
+  .award-logo,
+  .project-link,
+  .resume-link,
+  .skill-card,
+  .exp-tags li,
+  .skill-card li,
+  .exp-body > ul:first-child li::before,
+  .glass-inner,
+  .about-portrait-frame,
+  .nav-cta,
+  .pill-link,
+  .glass-bars i,
+  .glass-inner header i,
+  .hero-tag i {
+    corner-shape: squircle;
+  }
+}
+
+/* ---------- Custom scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 3px solid var(--bg);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #7ba6ff, var(--accent));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a9c6ff;
+  background-clip: padding-box;
+}
+
+/* Firefox and others without ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg);
+  }
+}
+
+/* Anchor targets stop with their first content just below the fixed nav (offsets account for each section's own top padding) */
+#skills {
+  scroll-margin-top: 112px;
+}
+
+#experience {
+  scroll-margin-top: 124px;
+}
+
+#projects {
+  scroll-margin-top: 124px;
+}
+
+#awards {
+  scroll-margin-top: 124px;
+}
+
+#about {
+  scroll-margin-top: -34px;
+}
+
+#contact {
+  scroll-margin-top: 6px;
+}
+
+/* Resume download button */
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgb(79 140 255 / 0.55);
+  padding: 14px 22px;
+  color: var(--text);
+  font: 12px/1 "Geist Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.resume-link svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resume-link:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #050b1a;
+}
+
+.resume-link:hover svg {
+  transform: translate3d(0, 3px, 0);
+}
+
+.resume-link {
+  border-radius: var(--r-md);
+}
+
+.contact-resume {
+  margin: -40px 0 70px;
+}

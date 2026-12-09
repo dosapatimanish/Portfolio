@@ -1,0 +1,107 @@
+.projects-section {
+  padding-bottom: 160px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  border: 1px solid var(--line);
+  padding: clamp(26px, 3vw, 40px);
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015) 45%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.project-card:hover {
+  border-color: rgb(79 140 255 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0 36px rgb(79 140 255 / 0.12);
+}
+
+.project-card h3 {
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 450;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.project-card header p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.project-bullets {
+  display: grid;
+  gap: 16px;
+  list-style: none;
+}
+
+.project-bullets li {
+  position: relative;
+  padding-left: 26px;
+  color: #c4cddd;
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+
+.project-bullets li::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.project-card .exp-tags {
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.project-link {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgb(79 140 255 / 0.5);
+  border-radius: var(--r-md);
+  padding: 12px 18px;
+  color: var(--text);
+  font: 11px/1 "Geist Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+a.project-link:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #050b1a;
+}
+
+.project-link.is-disabled {
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+@media (max-width: 899px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding-bottom: 100px;
+  }
+}

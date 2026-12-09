@@ -1,0 +1,207 @@
+.experience-section {
+  padding-bottom: 160px;
+}
+
+.experience-list {
+  display: grid;
+  gap: 28px;
+}
+
+.exp-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 4fr) 8fr;
+  gap: 48px;
+  border: 1px solid var(--line);
+  padding: clamp(28px, 4vw, 52px);
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015) 45%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.exp-card:hover {
+  border-color: rgb(79 140 255 / 0.55);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 0 40px rgb(79 140 255 / 0.12);
+}
+
+.exp-period {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--accent);
+  font: 11px/1 "Geist Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.exp-meta h3 {
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: 450;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.exp-meta p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.exp-body > ul:first-child {
+  display: grid;
+  gap: 18px;
+  list-style: none;
+}
+
+.exp-body > ul:first-child li {
+  position: relative;
+  padding-left: 26px;
+  color: #c4cddd;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.exp-body > ul:first-child li::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+  list-style: none;
+}
+
+.exp-tags li {
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  color: #9fb2d6;
+  font: 10px/1 "Geist Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 899px) {
+  .exp-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-section {
+    padding-bottom: 100px;
+  }
+}
+
+/* ---------- Company link with hover preview ---------- */
+.exp-company {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(79 140 255 / 0.45);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  transition: color 0.3s ease, text-decoration-color 0.3s ease;
+}
+
+.exp-company:hover,
+.exp-company:focus-visible {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.site-preview {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  z-index: 30;
+  display: block;
+  width: min(380px, 80vw);
+  overflow: hidden;
+  border: 1px solid rgb(79 140 255 / 0.4);
+  border-radius: var(--r-md);
+  background: #0a1730;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.55), 0 0 40px rgb(79 140 255 / 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 10px, 0) scale(0.97);
+  transform-origin: top left;
+  transition: opacity 0.28s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.exp-company:hover .site-preview,
+.exp-company:focus-visible .site-preview {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.site-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #0d1d3a;
+}
+
+.site-preview-bar i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2a3d63;
+}
+
+.site-preview-bar em {
+  margin-left: 8px;
+  color: var(--muted);
+  font: 400 11px/1 "Geist Mono", monospace;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.site-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site-preview-fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  aspect-ratio: 480 / 188;
+  padding: 0 28px;
+  background:
+    linear-gradient(rgb(79 140 255 / 0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgb(79 140 255 / 0.12) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(150deg, #0d1d3a, #060f20);
+}
+
+.site-preview-fallback strong {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.site-preview-fallback small {
+  color: var(--accent);
+  font: 400 12px/1 "Geist Mono", monospace;
+  letter-spacing: 0.06em;
+}
+
+@media (hover: none) {
+  .site-preview {
+    display: none;
+  }
+}
