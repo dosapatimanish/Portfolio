@@ -1,30 +1,37 @@
-import type { Ref } from 'react'
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight'
-import { SignalText } from '@/components/ui/SignalText'
-import { navLinks, site } from '@/data/site'
+import { RollText } from '@/components/ui/RollText'
+import { useActiveSection } from '@/hooks/useActiveSection'
+import { linkedinUrl, navLinks, site } from '@/data/site'
+
+const SECTION_IDS = ['top', 'skills', 'experience', 'projects', 'awards', 'about', 'contact'] as const
 
 interface NavProps {
-  navRef: Ref<HTMLElement>
   menuOpen: boolean
   onToggleMenu: () => void
 }
 
-export function Nav({ navRef, menuOpen, onToggleMenu }: NavProps) {
+export function Nav({ menuOpen, onToggleMenu }: NavProps) {
+  const active = useActiveSection(SECTION_IDS)
+
   return (
-    <header ref={navRef} className="nav">
+    <header className="nav">
       <div className="nav-inner">
         <a className="wordmark" href="#top" aria-label={`${site.name}, home`}>
-          {site.name}
+          <RollText text={site.name.toUpperCase()} />
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navLinks.map((item) => (
-            <a key={item} href={`#${item.toLowerCase()}`}>
-              {item}
+            <a
+              key={item.label}
+              href={item.href}
+              aria-current={item.href === `#${active}` ? 'true' : undefined}
+            >
+              <RollText text={item.label} />
             </a>
           ))}
         </nav>
-        <a className="nav-cta" href="#contact">
-          <SignalText text="Let’s talk" /> <ArrowUpRight />
+        <a className="nav-cta" href={linkedinUrl} target="_blank" rel="noopener noreferrer">
+          <RollText text="Let’s talk" /> <ArrowUpRight />
         </a>
         <button
           className="menu-toggle"

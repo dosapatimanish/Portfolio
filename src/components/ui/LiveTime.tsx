@@ -20,5 +20,5 @@ export function LiveTime() {
     return () => window.clearInterval(timer)
   }, [])
 
-  return <time aria-label={`Local time in ${site.city}: ${time}`}>{time} GMT</time>
+  return <time aria-label={`Local time in ${site.city}: ${time}`}>{time} {site.timeZoneLabel}</time>
 }

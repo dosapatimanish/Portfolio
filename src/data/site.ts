@@ -1,52 +1,71 @@
+export const linkedinUrl = 'https://linkedin.com/in/dosapati-manish-a03376159'
+
 export const site = {
-  name: 'Your Name',
-  email: 'hello@yourname.dev',
-  timeZone: 'Europe/London',
-  city: 'London',
+  name: 'Manish Dosapati',
+  email: 'dosapatim0@gmail.com',
+  timeZone: 'Asia/Kolkata',
+  timeZoneLabel: 'IST',
+  /** First day of professional work; drives the years-of-experience figure. */
+  careerStart: '2022-07-01',
+  city: 'Hyderabad',
+  /** Drop the PDF at public/resume/ with this name. */
+  resume: { href: '/resume/Manish-Dosapati-Resume.pdf', file: 'Manish-Dosapati-Resume.pdf' },
   socials: [
-    { label: 'LinkedIn', href: 'https://linkedin.com' },
-    { label: 'GitHub', href: 'https://github.com' },
-    { label: 'Email', href: 'mailto:hello@yourname.dev' },
+    { label: 'LinkedIn', href: linkedinUrl },
+    { label: 'Email', href: 'mailto:dosapatim0@gmail.com' },
   ],
 } as const
 
-export const navLinks = ['Work', 'About', 'Skills'] as const
-
-export const hero = {
-  topLeft: 'Backend engineer',
-  topRight: 'Distributed systems · APIs · Infrastructure',
-  rail: ['APIs', 'Data', 'Infra'],
-  kicker: 'Backend & systems engineering',
-  description: [
-    'I design and run reliable backend systems —',
-    'APIs, data pipelines and infrastructure that scale.',
-  ],
-} as const
-
-export const stats = [
-  { value: 8, suffix: '+', label: 'Years in production' },
-  { value: 40, suffix: 'M+', label: 'Requests served daily' },
-  { value: 25, suffix: '', label: 'Services shipped' },
-  { value: 99, suffix: '.9%', label: 'Uptime across systems' },
+export const navLinks = [
+  { label: 'Home', href: '#top' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Awards', href: '#awards' },
+  { label: 'About', href: '#about' },
 ] as const
 
+export const hero = {
+  topLeft: 'Java full stack developer',
+} as const
+
 export const timeline = [
-  { year: '2025 — Now', role: 'Independent backend consultant', place: 'Remote' },
-  { year: '2022 — 2025', role: 'Senior backend engineer / Company A', place: 'London, UK' },
-  { year: '2019 — 2022', role: 'Backend engineer / Company B', place: 'Amsterdam, NL' },
-  { year: '2017 — 2019', role: 'Software engineer / Company C', place: 'Remote' },
+  { year: 'Jul 2025 — Now', role: 'Software Engineer / Cognida.ai', place: 'Procurement & sales platforms' },
+  { year: 'Jul 2022 — Jul 2025', role: 'Associate Consultant / Consultant — Intellect Design Arena', place: 'Core banking payments' },
+  { year: '2022', role: 'B.Tech, Computer Science & Engineering', place: 'CMR College of Engineering & Technology, Hyderabad' },
 ] as const
 
 export const capabilities = [
-  'API design',
-  'Distributed systems',
-  'PostgreSQL',
-  'Kubernetes',
-  'Observability',
+  'Spring Boot',
+  'Apache Kafka',
+  'Microservices',
+  'Oracle & PostgreSQL',
+  'React',
+  'Okta SSO',
 ] as const
 
 export const skills = [
-  { title: 'Languages', text: 'Go / TypeScript / Python / SQL' },
-  { title: 'Infrastructure', text: 'Docker / Kubernetes / AWS / Terraform / CI-CD' },
-  { title: 'Data & messaging', text: 'PostgreSQL / Redis / Kafka / gRPC' },
+  { title: 'Languages', items: ['Java', 'TypeScript', 'SQL', 'PL/SQL'] },
+  {
+    title: 'Backend',
+    items: [
+      'Spring Boot',
+      'Spring Security',
+      'Hibernate / JPA',
+      'REST APIs',
+      'Microservices',
+      'Event-driven architecture',
+      'System design',
+    ],
+  },
+  { title: 'Frontend', items: ['React.js', 'Tailwind CSS', 'HTML', 'CSS'] },
+  {
+    title: 'Security & integration',
+    items: ['Okta SSO', 'OAuth 2.0 / OIDC', 'Keycloak', 'JWT', 'REST API integration'],
+  },
+  {
+    title: 'Data & messaging',
+    items: ['PostgreSQL', 'Oracle DB', 'Apache Kafka', 'Redis'],
+  },
+  { title: 'Cloud & DevOps', items: ['AWS (EC2, RDS)', 'Azure DevOps', 'Docker'] },
 ] as const

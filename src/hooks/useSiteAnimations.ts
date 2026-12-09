@@ -1,138 +1,114 @@
 import { useLayoutEffect, type RefObject } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import Lenis from 'lenis'
 
 interface Refs {
   root: RefObject<HTMLElement | null>
-  nav: RefObject<HTMLElement | null>
-  cursor: RefObject<HTMLElement | null>
 }
 
-/** Lenis smooth scroll, GSAP entrances/scroll triggers, nav hide-on-scroll and dot cursor. */
-export function useSiteAnimations({ root, nav, cursor }: Refs) {
+const MAGNETIC = '.nav-cta, .email-button, .socials a'
+/**
+ * Native scrolling (CSS smooth anchors) with GSAP motion built on Disney's animation
+ * principles: slow in / slow out easing, anticipation and overshoot, follow-through,
+ * squash & stretch and staggered staging.
+ */
+export function useSiteAnimations({ root }: Refs) {
   useLayoutEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
     const finePointer = window.matchMedia('(pointer: fine)').matches
-    let lenis: Lenis | undefined
-    let previousScroll = window.scrollY
 
     gsap.registerPlugin(ScrollTrigger)
+    ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true })
 
     const context = gsap.context(() => {
       if (media.matches) return
 
-      lenis = new Lenis({ lerp: 0.085, smoothWheel: true })
-      lenis.on('scroll', ScrollTrigger.update)
-      const tick = (time: number) => lenis?.raf(time * 1000)
-      gsap.ticker.add(tick)
-      gsap.ticker.lagSmoothing(0)
-
+      // --- Intro: staged entrances with a touch of overshoot ------------------------
       gsap
-        .timeline({ defaults: { ease: 'power3.out' } })
-        .from('.nav-inner', { y: -24, opacity: 0, duration: 0.7 })
-        .from('.hero-meta', { y: 20, opacity: 0, duration: 0.9, stagger: 0.12 }, 0.9)
+        .timeline({ defaults: { ease: 'expo.out' } })
+        .from('.nav-inner', { y: -32, opacity: 0, duration: 1.1, ease: 'back.out(1.5)' })
+        .from('.hero-meta', { y: 24, opacity: 0, duration: 1.1, stagger: 0.14 }, 0.5)
 
-      gsap.to('.hero-content', {
-        yPercent: 14,
-        opacity: 0.2,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom 25%',
-          scrub: true,
-        },
-      })
-
+      // --- Scroll reveals: anticipation (start low), settle with slow-out -----------
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
         gsap.from(element, {
-          y: 44,
+          y: 36,
           opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: element, start: 'top 88%', once: true },
+          duration: 0.8,
+          ease: 'expo.out',
+          scrollTrigger: { trigger: element, start: 'top 94%', once: true },
         })
       })
 
-      gsap.utils.toArray<HTMLElement>('[data-count]').forEach((element) => {
-        const goal = Number(element.dataset.count)
-        const counter = { value: 0 }
-        gsap.to(counter, {
-          value: goal,
-          duration: 1.2,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: element, start: 'top 90%', once: true },
-          onUpdate: () => {
-            element.textContent = `${Math.round(counter.value)}${element.dataset.suffix ?? ''}`
-          },
-        })
+      // The blue square after "Let's talk": drops in with a squash on landing, then turns as you scroll.
+      gsap
+        .timeline({ scrollTrigger: { trigger: '.contact-title', start: 'top 80%', once: true } })
+        .from('.accent-dot', { y: -140, opacity: 0, duration: 0.55, ease: 'power2.in' })
+        .to('.accent-dot', { scaleY: 0.55, scaleX: 1.35, duration: 0.09, ease: 'power1.out' })
+        .to('.accent-dot', { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)' })
+      gsap.to('.accent-dot', {
+        rotation: 180,
+        ease: 'none',
+        scrollTrigger: { trigger: '.contact-title', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
       })
 
-      gsap.fromTo(
-        '.timeline-progress',
-        { scaleY: 0 },
-        {
-          scaleY: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '.timeline',
-            start: 'top 70%',
-            end: 'bottom 65%',
-            scrub: true,
-          },
-        },
-      )
-
-      ScrollTrigger.matchMedia({
-        '(min-width: 900px)': () => {
-          ScrollTrigger.create({
-            trigger: '.featured-wrap',
-            start: 'top top+=80',
-            end: '+=55%',
-            pin: '.featured-card',
-            pinSpacing: true,
+      // --- Magnetic buttons: pulled to the pointer, released with follow-through ----
+      const cleanups: Array<() => void> = []
+      if (finePointer) {
+        gsap.utils.toArray<HTMLElement>(MAGNETIC).forEach((el) => {
+          const xTo = gsap.quickTo(el, 'x', { duration: 0.3, ease: 'power3.out' })
+          const yTo = gsap.quickTo(el, 'y', { duration: 0.3, ease: 'power3.out' })
+          const move = (event: PointerEvent) => {
+            const rect = el.getBoundingClientRect()
+            xTo((event.clientX - (rect.left + rect.width / 2)) * 0.28)
+            yTo((event.clientY - (rect.top + rect.height / 2)) * 0.35)
+          }
+          const leave = () => {
+            gsap.to(el, { x: 0, y: 0, duration: 1.1, ease: 'elastic.out(1, 0.35)', overwrite: true })
+          }
+          el.addEventListener('pointermove', move)
+          el.addEventListener('pointerleave', leave)
+          cleanups.push(() => {
+            el.removeEventListener('pointermove', move)
+            el.removeEventListener('pointerleave', leave)
           })
-        },
-      })
-
-      const navHandler = () => {
-        const current = window.scrollY
-        const shouldHide = current > previousScroll && current > 160
-        gsap.to(nav.current, {
-          yPercent: shouldHide ? -150 : 0,
-          duration: 0.45,
-          ease: 'power3.out',
-          overwrite: true,
         })
-        previousScroll = current
       }
-      window.addEventListener('scroll', navHandler, { passive: true })
 
       return () => {
-        window.removeEventListener('scroll', navHandler)
-        gsap.ticker.remove(tick)
+        cleanups.forEach((fn) => fn())
       }
     }, root)
 
-    if (cursor.current) gsap.set(cursor.current, { autoAlpha: 0 })
-    const onPointerMove = (event: PointerEvent) => {
-      if (!cursor.current) return
-      gsap.to(cursor.current, {
-        autoAlpha: 1,
-        x: event.clientX,
-        y: event.clientY,
-        duration: 0.18,
-        ease: 'power3.out',
-      })
+    // Web fonts change text height; re-measure scroll triggers once they are in so nothing jumps.
+    void document.fonts?.ready.then(() => ScrollTrigger.refresh())
+
+    // --- Nav: shown while scrolling (and at the very top), tucked away once scrolling stops ----
+    const nav = document.querySelector<HTMLElement>('.nav')
+    let hideTimer = 0
+    const showNav = () => nav?.classList.remove('nav--hidden')
+    const scheduleHide = () => {
+      window.clearTimeout(hideTimer)
+      hideTimer = window.setTimeout(() => {
+        const busy =
+          window.scrollY < 80 ||
+          document.body.classList.contains('menu-open') ||
+          nav?.matches(':hover, :focus-within')
+        if (!busy) nav?.classList.add('nav--hidden')
+      }, 900)
     }
-    if (finePointer) window.addEventListener('pointermove', onPointerMove)
+    const onScroll = () => {
+      showNav()
+      scheduleHide()
+    }
+    if (nav) window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(hideTimer)
+      nav?.classList.remove('nav--hidden')
       context.revert()
-      lenis?.destroy()
-      window.removeEventListener('pointermove', onPointerMove)
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill())
     }
-  }, [root, nav, cursor])
+  }, [root])
 }

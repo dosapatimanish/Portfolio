@@ -1,12 +1,6 @@
 .contact-section {
   padding: 120px 0 30px;
-  background: #ededed;
-  color: #0a0a0a;
-  scroll-margin-top: 70px;
-}
-
-.contact-section .section-index {
-  color: #666;
+  color: var(--text);
 }
 
 .contact-title {
@@ -39,7 +33,7 @@
   display: flex;
   justify-content: space-between;
   width: 100%;
-  border-bottom: 1px solid #999;
+  border-bottom: 1px solid var(--muted);
   padding: 0 0 15px;
   text-align: left;
   font-size: clamp(18px, 2vw, 26px);
@@ -53,7 +47,7 @@
 
 .copy-label {
   align-self: end;
-  color: #555;
+  color: var(--muted);
 }
 
 .socials {
@@ -74,13 +68,13 @@
 footer {
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid #bbb;
+  border-top: 1px solid var(--line);
   padding-top: 25px;
-  color: #626262;
+  color: var(--muted);
 }
 
 footer a {
-  color: #0a0a0a;
+  color: var(--text);
 }
 
 @media (max-width: 600px) {

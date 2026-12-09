@@ -3,9 +3,11 @@
 @import "./base.css";
 @import "./nav.css";
 @import "./hero.css";
-@import "./stats.css";
-@import "./work.css";
+@import "./experience.css";
+@import "./projects.css";
+@import "./awards.css";
 @import "./about.css";
 @import "./skills.css";
 @import "./contact.css";
+@import "./clock.css";
 @import "./motion.css";

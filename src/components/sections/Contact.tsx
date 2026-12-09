@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight } from '@/components/ui/ArrowUpRight'
+import { ResumeLink } from '@/components/ui/ResumeLink'
 import { site } from '@/data/site'
 
 const currentYear = new Date().getFullYear()
@@ -17,13 +18,16 @@ export function Contact() {
     <section id="contact" className="contact-section">
       <div className="frame">
         <span className="section-index" data-reveal>
-          03 / Contact
+          06 / Contact
         </span>
         <div className="contact-title" data-reveal>
           <p>Have a system to build or scale?</p>
           <h2>
             Let’s talk<span className="accent-dot">.</span>
           </h2>
+        </div>
+        <div className="contact-resume" data-reveal>
+          <ResumeLink />
         </div>
         <div className="contact-row" data-reveal>
           <button type="button" className="email-button" onClick={copyEmail}>

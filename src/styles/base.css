@@ -15,19 +15,25 @@
 }
 
 :root {
-  --bg: #0a0a0a;
+  --bg: #060f20;
   --text: #ededed;
   --muted: #929292;
-  --line: #2a2a2a;
-  --accent: #4ade80;
-  --accent-warm: #4ade80;
+  --line: #1d2c49;
+  --accent: #4f8cff;
+  --accent-warm: #4f8cff;
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
   --frame: min(1280px, calc(100vw - 80px));
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     background: var(--bg);
+    scroll-behavior: smooth;
+    /* No layout jump when the scrollbar appears or the menu locks scrolling */
+    scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -75,14 +81,14 @@
 }
 
 .accent-dot {
+  display: inline-block;
   color: var(--accent);
+  transform-origin: 50% 80%;
 }
 
 /* Shared Geist Mono label style */
 .section-index,
-.stat span,
-.project-info span,
-.skills-grid span,
+.skill-card header span,
 footer,
 .copy-label {
   font-family: "Geist Mono", monospace;
@@ -96,12 +102,6 @@ footer,
   display: block;
   margin-bottom: 56px;
   color: var(--muted);
-}
-
-.section-rule {
-  height: 1px;
-  margin-bottom: 48px;
-  background: var(--line);
 }
 
 .section-heading {
@@ -146,20 +146,32 @@ footer,
 }
 
 /* Scramble text: invisible sizer reserves width, live layer animates on top */
-.signal-text {
-  position: relative;
+/* Text roll: the label slides up and a copy slides in from below */
+.roll {
   display: inline-block;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3;
+  vertical-align: bottom;
 }
 
-.signal-text-size {
-  visibility: hidden;
+.roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.roll-track > span {
+  display: block;
+  height: 1.3em;
   white-space: nowrap;
 }
 
-.signal-text-live {
-  position: absolute;
-  inset: 0;
-  white-space: nowrap;
+a:hover .roll-track,
+a:focus-visible .roll-track,
+button:hover .roll-track,
+button:focus-visible .roll-track {
+  transform: translateY(-1.3em);
 }
 
 .skip-link {
@@ -179,17 +191,16 @@ footer,
   transform: translateY(0);
 }
 
-.dot-cursor {
-  position: fixed;
-  z-index: 999;
-  top: -5px;
-  left: -5px;
-  width: 10px;
-  height: 10px;
-  pointer-events: none;
-  border-radius: 0;
-  background: var(--accent);
-  mix-blend-mode: difference;
+/* Pixel cursor: the normal arrow, drawn in blue pixels (lighter over links) */
+html {
+  cursor: url("/cursors/cursor-arrow-blue.svg") 2 2, auto;
+}
+
+a,
+button,
+[role="button"],
+summary {
+  cursor: url("/cursors/cursor-pointer-light-blue.svg") 2 2, pointer;
 }
 
 @media (max-width: 899px) {
@@ -197,16 +208,18 @@ footer,
     --frame: calc(100vw - 48px);
   }
 
-  .dot-cursor {
-    display: none;
+  .section-heading {
+    display: block;
+    margin-bottom: 64px;
   }
 
-  .section-heading > div {
-    grid-column: 1 / span 8;
+  .section-heading h2 {
+    font-size: clamp(2.4rem, 8vw, 4.4rem);
   }
 
   .section-heading > p {
-    grid-column: 9 / -1;
+    max-width: 520px;
+    margin-top: 28px;
   }
 }
 
@@ -216,10 +229,6 @@ footer,
   }
 
   .section-index {
-    margin-bottom: 38px;
-  }
-
-  .section-rule {
     margin-bottom: 38px;
   }
 
@@ -235,4 +244,155 @@ footer,
   .section-heading > p {
     margin-top: 40px;
   }
+}
+
+/* ---------- Squircle corners (superellipse); plain rounded corners where unsupported ---------- */
+.nav,
+.exp-card,
+.project-card,
+.award-card,
+.skill-card,
+.glass-inner,
+.about-portrait-frame {
+  border-radius: var(--r-lg);
+}
+
+.nav-cta,
+.pill-link,
+.mobile-menu nav a {
+  border-radius: var(--r-md);
+}
+
+.exp-tags li,
+.skill-card li,
+.hero-tag i {
+  border-radius: var(--r-sm);
+}
+
+.exp-body > ul:first-child li::before,
+.glass-bars i,
+.glass-inner header i {
+  border-radius: var(--r-xs);
+}
+
+@supports (corner-shape: squircle) {
+  .nav,
+  .exp-card,
+  .project-card,
+  .award-card,
+  .award-logo,
+  .project-link,
+  .resume-link,
+  .skill-card,
+  .exp-tags li,
+  .skill-card li,
+  .exp-body > ul:first-child li::before,
+  .glass-inner,
+  .about-portrait-frame,
+  .nav-cta,
+  .pill-link,
+  .glass-bars i,
+  .glass-inner header i,
+  .hero-tag i {
+    corner-shape: squircle;
+  }
+}
+
+/* ---------- Custom scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  min-height: 56px;
+  border: 3px solid var(--bg);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #7ba6ff, var(--accent));
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a9c6ff;
+  background-clip: padding-box;
+}
+
+/* Firefox and others without ::-webkit-scrollbar */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg);
+  }
+}
+
+/* Anchor targets stop with their first content just below the fixed nav (offsets account for each section's own top padding) */
+#skills {
+  scroll-margin-top: 112px;
+}
+
+#experience {
+  scroll-margin-top: 124px;
+}
+
+#projects {
+  scroll-margin-top: 124px;
+}
+
+#awards {
+  scroll-margin-top: 124px;
+}
+
+#about {
+  scroll-margin-top: -34px;
+}
+
+#contact {
+  scroll-margin-top: 6px;
+}
+
+/* Resume download button */
+.resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid rgb(79 140 255 / 0.55);
+  padding: 14px 22px;
+  color: var(--text);
+  font: 12px/1 "Geist Mono", monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.resume-link svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.resume-link:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #050b1a;
+}
+
+.resume-link:hover svg {
+  transform: translate3d(0, 3px, 0);
+}
+
+.resume-link {
+  border-radius: var(--r-md);
+}
+
+.contact-resume {
+  margin: -40px 0 70px;
 }
