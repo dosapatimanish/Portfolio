@@ -25,7 +25,7 @@ export function Hero() {
 
         <div className="hero-content">
           <div className="hero-actions hero-meta">
-            <a className="pill-link" href={site.resume.href} download={site.resume.file}>
+            <a className="pill-link pill-link--primary" href={site.resume.href} download={site.resume.file}>
               <RollText text="Download resume" /> <ArrowDown />
             </a>
             <a className="text-link" href="#contact">
