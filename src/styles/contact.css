@@ -1,0 +1,119 @@
+.contact-section {
+  padding: 120px 0 30px;
+  background: #ededed;
+  color: #0a0a0a;
+  scroll-margin-top: 70px;
+}
+
+.contact-section .section-index {
+  color: #666;
+}
+
+.contact-title {
+  margin: 90px 0 100px;
+}
+
+.contact-title p {
+  margin-bottom: 8px;
+  font: 11px/1 "Geist Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.contact-title h2 {
+  font-size: clamp(5rem, 13vw, 12rem);
+  font-weight: 500;
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 70px;
+  margin-bottom: 130px;
+  align-items: end;
+}
+
+.email-button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid #999;
+  padding: 0 0 15px;
+  text-align: left;
+  font-size: clamp(18px, 2vw, 26px);
+  letter-spacing: -0.025em;
+  transition: border-color 0.3s ease;
+}
+
+.email-button:hover {
+  border-color: var(--accent);
+}
+
+.copy-label {
+  align-self: end;
+  color: #555;
+}
+
+.socials {
+  display: flex;
+  justify-content: flex-end;
+  gap: 30px;
+}
+
+.socials a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 600 10px/1 "Geist Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #bbb;
+  padding-top: 25px;
+  color: #626262;
+}
+
+footer a {
+  color: #0a0a0a;
+}
+
+@media (max-width: 600px) {
+  .contact-section {
+    padding-top: 80px;
+  }
+
+  .contact-title {
+    margin: 70px 0 80px;
+  }
+
+  .contact-title h2 {
+    font-size: 23vw;
+    line-height: 0.87;
+  }
+
+  .contact-row {
+    display: block;
+    margin-bottom: 100px;
+  }
+
+  .socials {
+    margin-top: 55px;
+    justify-content: flex-start;
+    gap: 22px;
+  }
+
+  footer {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  footer span:nth-child(2) {
+    display: none;
+  }
+}
