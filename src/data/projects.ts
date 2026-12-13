@@ -22,13 +22,14 @@ export const projects: Project[] = [
     preview: '/images/previews/payment-engine-preview.png',
   },
   {
-    title: 'Secure Patient Health Portal',
+    title: 'Haven: Secure Patient Health Portal',
     summary: 'A healthcare portal with SSO and encrypted storage.',
     bullets: [
-      'Built a React healthcare portal with OIDC SSO login (PKCE) and role-based access control.',
-      'Enabled fast screen loads with IndexedDB caching, a service worker and code splitting, and protected data with AES-GCM encryption in transit and in browser storage.',
+      'Built a React and Spring Boot healthcare portal with Keycloak OIDC login (PKCE) and role-based access for patients, doctors and admins, with audit logging.',
+      'Protected names, contact details and medical text with AES-GCM encryption in PostgreSQL, API payloads and the IndexedDB cache, with a service worker and code splitting for fast loads.',
     ],
-    tags: ['React', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'Keycloak', 'Docker'],
-    github: '',
+    tags: ['React', 'TypeScript', 'Spring Boot', 'PostgreSQL', 'Keycloak', 'Docker', 'Playwright'],
+    github: 'https://github.com/dosapatimanish/Secure-Patient-Health-Portal',
+    preview: '/images/previews/patient-portal-preview.png',
   },
 ]
