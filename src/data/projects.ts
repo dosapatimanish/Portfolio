@@ -5,6 +5,8 @@ export interface Project {
   tags: string[]
   /** Repository URL. Leave empty until the repo is public: the button renders disabled. */
   github: string
+  /** Optional screenshot in /public/images/previews. */
+  preview?: string
 }
 
 export const projects: Project[] = [
@@ -16,7 +18,8 @@ export const projects: Project[] = [
       'Built bulk file processing for uploads of 50,000 transactions per file using partitioned Kafka consumers and batch processing.',
     ],
     tags: ['Java', 'Spring Boot', 'Kafka', 'PostgreSQL', 'Resilience4j', 'Docker', 'AWS'],
-    github: '',
+    github: 'https://github.com/dosapatimanish/Payment-Processing-Engine',
+    preview: '/images/previews/payment-engine-preview.png',
   },
   {
     title: 'Secure Patient Health Portal',

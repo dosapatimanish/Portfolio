@@ -19,6 +19,9 @@ export function Projects() {
               <h3>{project.title}</h3>
               <p>{project.summary}</p>
             </header>
+            {project.preview && (
+              <img className="project-preview" src={project.preview} alt={`Screenshot of ${project.title}`} width={1200} height={547} loading="lazy" decoding="async" />
+            )}
             <ul className="project-bullets">
               {project.bullets.map((bullet) => (
                 <li key={bullet}>{bullet}</li>
